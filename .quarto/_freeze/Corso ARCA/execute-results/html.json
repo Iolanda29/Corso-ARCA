@@ -1,0 +1,15 @@
+{
+  "hash": "75546d164cdbaaf0c8c4bc1f88b9e1cd",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Esercizio HTML 1\"\nsubtitle: \"Lezione del 24/11/2025\"\nauthor: \"Iolanda Esposito\"\nformat:\n  html:\n    toc: true\n    toc-location: right\n    number-sections: true\n    embed-resources: true\npage-layout: full\neditor: source\nexecute:\n  cache: true\n  echo: false\n  warning: false\n---\n\n# Leggere il dataset con la funzione str\n\n\n::: {.cell}\n\n:::\n\n\n# Media\n\n\n::: {.cell}\n::: {.cell-output .cell-output-stdout}\n\n```\n[1] 29.07059\n```\n\n\n:::\n:::\n\n\n#Colonne\n\n::::: columns\n::: {.column width=\"50%\"}\nLivelli ansia:\n\n-   anx_base\n\n-   anx_pre\n\n-   anx_post\n:::\n\n::: {.column width=\"50%\"}\n:::\n:::::\n\n## Analisi\n\n\n::: {.cell}\n\n:::\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}
