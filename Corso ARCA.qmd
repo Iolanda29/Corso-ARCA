@@ -2,13 +2,16 @@
 title: "Esercizio HTML 1"
 subtitle: "Lezione del 24/11/2025"
 author: "Iolanda Esposito"
-format:
+format: 
   html:
     toc: true
     toc-location: right
     number-sections: true
     embed-resources: true
 page-layout: full
+bibliography: "citazioni.bib"
+bibliographystyle: apa
+documentclass: apa7
 editor: source
 execute:
   cache: true
@@ -16,15 +19,15 @@ execute:
   warning: false
 ---
 
-# Leggere il dataset con la funzione str
+# Visualizzare il dataset
 
 ```{r}
 library(readxl)
 Sara_dataset <- read_excel("Sara_dataset.xls")
-View(Sara_dataset)
+str(Sara_dataset)
 ```
 
-# Media
+# Media al test Mathquiz
 
 ```{r}
 Sara_dataset$mathquiz <-ifelse(is.na(Sara_dataset$"mathquiz"),mean(Sara_dataset$"mathquiz",na.rm=T),Sara_dataset$"mathquiz")
@@ -32,11 +35,31 @@ Sara_dataset$mathquiz <-ifelse(is.na(Sara_dataset$"mathquiz"),mean(Sara_dataset$
 mean(Sara_dataset$mathquiz)
 ```
 
-#Colonne
+# Deviazione standard al test Mathquiz
 
-::::: columns
-::: {.column width="50%"}
-Livelli ansia:
+```{r}
+Sara_dataset$mathquiz <-ifelse(is.na(Sara_dataset$"mathquiz"),mean(Sara_dataset$"mathquiz",na.rm=T),Sara_dataset$"mathquiz")
+
+sd(Sara_dataset$mathquiz)
+```
+
+# Media al test Statquiz
+
+```{r}
+mean(Sara_dataset$statquiz)
+```
+
+# Deviazione standard al test Statquiz
+
+```{r}
+sd(Sara_dataset$statquiz)
+```
+
+# Colonne
+
+:::::: columns
+::: {.column width="33%"}
+**Livelli ansia**
 
 -   anx_base
 
@@ -45,30 +68,37 @@ Livelli ansia:
 -   anx_post
 :::
 
-::: {.column width="50%"}
+:::: {.column width="33%"}
+**Parametri Heart Rate Variability (HRV)**
+
+-   hr_base
+
+-   hr_pre
+
+-   hr_post
+
+::: {.column width="34%"}
+**Punteggi ai test**
+
+-   **Mathquiz** : *media* 29.07, *deviazione standard* 8.73
+
+-   **Statquiz** : *media* 6.86. *deviazione standard* 1.7
 :::
-:::::
+::::
 
-## Analisi
+# Il [ritmo]{style="color:red;"} invisibile dei [numeri]{style="color:blu;"}
 
-```{r}
-#| echo: false
-#| warning: false
+![](ANSIA1.jpg){fig-align="center"}
 
-library(readxl)
-```
+![](ANSIA3.jpg){fig-align="center"}
 
-per commentare
-<!-- sdsa<fph< -->
-control + shift (freccia in alto) + c
+![](HRV.jpg){fig-align="center"}
 
-@article{aranha2022neonatal,
-  title={Neonatal aquatic physiotherapy in neonatal intensive care units: A scoping review},
-  author={Aranha, VP and Chahal, A and Bhardwaj, AK},
-  journal={Journal of neonatal-perinatal medicine},
-  volume={15},
-  number={2},
-  pages={229--235},
-  year={2022},
-  publisher={SAGE Publications Sage UK: London, England}
-}
+# Bibliografia
+
+@de2020ansia
+::::::
+
+# Conclusioni
+
+Attraverso i dati presenti nel dataset "Sara_dataset", il primo passaggio effettuato è stato quello di calcolare le medie dei punteggi ai test Mathquiz e Statquiz, dopodiché è stata calcolata la deviazione standard di entrambi i test. Sono state create poi tre colonne per visualizzare i tre livelli d'ansia (base, pre e post), i livelli dell'Heart Rate Variability (base, pre e post) e i test utilizzati. Di seguito il riferimento bibliografico dell'articolo.
