@@ -1,17 +1,21 @@
 ---
 title: "Esercizio HTML 1"
-subtitle: "Lezione del 24/11/2025"
+date: "2025-11-24"
 author: "Iolanda Esposito"
 format: 
   html:
     toc: true
+    toc-title: contents
     toc-location: right
     number-sections: true
     embed-resources: true
+    fig-width: 3
+    fig-height: 3
 page-layout: full
 bibliography: "citazioni.bib"
 bibliographystyle: apa
 documentclass: apa7
+self-contained: true 
 editor: source
 execute:
   cache: true
@@ -58,7 +62,7 @@ sd(Sara_dataset$statquiz)
 # Colonne
 
 :::::: columns
-::: {.column width="33%"}
+::: {.column width="50%"}
 **Livelli ansia**
 
 -   anx_base
@@ -68,7 +72,7 @@ sd(Sara_dataset$statquiz)
 -   anx_post
 :::
 
-:::: {.column width="33%"}
+:::: {.column width="50%"}
 **Parametri Heart Rate Variability (HRV)**
 
 -   hr_base
@@ -77,7 +81,7 @@ sd(Sara_dataset$statquiz)
 
 -   hr_post
 
-::: {.column width="34%"}
+::: {.column width="50%"}
 **Punteggi ai test**
 
 -   **Mathquiz** : *media* 29.07, *deviazione standard* 8.73
