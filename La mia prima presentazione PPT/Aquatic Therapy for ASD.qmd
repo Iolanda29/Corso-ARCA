@@ -1,0 +1,194 @@
+---
+title: "Aquatic Therapy for ASD"
+format: 
+  revealjs:
+    logo: "logo.png"
+    footer: "iolanda.esposito@studenti.unipd.it"
+    theme: sky
+    center: true
+    slide-number: true
+author: "Iolanda Esposito"
+bibliography: citazioni.bib
+self-contained: true
+embed-resources: true
+cache: true
+include-in-header:
+  - text: |
+      <style>
+      #title-slide .title {
+        font-size: 2em;
+        color: #9B0014;
+      }
+      .slide-logo {
+        height: 60px !important;
+        max-height: none !important;
+        position: absolute !important;
+        bottom: unset !important;
+        right: unset !important;
+        top: 10px !important;
+        left: 10px !important;
+      }
+      </style>
+---
+
+## **CI-MAT** {style="text-align: center;" transition="convex" .smaller}
+
+La Terapia Multisistemica Acquatica è un trattamento terapeutico rivolto a bambini e adolescenti con disturbi del neurosviluppo e nello specifico con disturbi dello spettro autistico che utilizza come strumento di supporto l’ambiente acquatico in piscine pubbliche per promuovere l’interazione sociale e per migliorare le difficoltà cognitive, comportamentali, natatorie ed emotive.
+
+![](image/foto3.jpg){fig-align="center"}
+
+## {transition="zoom"}
+
+::::: columns
+::: {.column width="50%"}
+### Gruppo 1 {style="center;"}
+
+-   CI-MAT + Terapia standard
+
+-   13 bambini/e (11M;2F)
+
+-   Età media: 8,3 SD=2,3 anni
+
+-   ADOS media: 17 SD:2,9
+:::
+
+::: {.column width="50%"}
+### Gruppo 2 {style="center;"}
+
+-   Terapia standard
+
+-   13 bambini/e (6M;7F)
+
+-   Età media: 7.7 SD=2 anni
+
+-   ADOS media: 16,4 SD:3,5
+:::
+:::::
+
+## Metodi e Strumenti {style="center;" transition="slide"}
+
+-   Childhood Autism Rating Scale (CARS)
+
+-   Vineland Adaptive Behaviour Scales (VABS)
+
+-   Humphries’ Assessment of Aquatic Readiness (HAAR)
+
+## Programma CI-MAT {transition="zoom"}
+
+:::::: columns
+::: {.column .col-box width="33%"}
+### Fase 1 {style="center;"}
+
+#### Adattamento emozionale
+
+**Obiettivo**: costruzione di una relazione di attaccamento funzionale con l'esperto
+:::
+
+::: {.column .col-box width="33%"}
+### Fase 2
+
+#### Adattamento al nuoto
+
+**Obiettivo**: insegnamento di abilità natatorie adattate
+:::
+
+::: {.column .col-box width="34%"}
+### Fase 3
+
+#### Integrazione sociale
+
+**Obiettivo**: partecipazione a giochi di gruppo (da 4 a 6)
+:::
+::::::
+
+## {transition="fade"}
+
+::: {style="text-align: center; font-size: 2em; color: blue;"}
+OBIETTIVO
+:::
+
+::: {style="text-align: center;"}
+Testare l'efficacia del trattamento riabilitativo CI-MAT
+:::
+
+## Dataset del programma CI-MAT {transition="slide"}
+
+```{r}
+library(readxl)
+CIMAT_CARS_ASD <- read_excel("CIMAT_CARS_ASD.xlsx")
+str(CIMAT_CARS_ASD)
+```
+
+## {transition="convex"}
+
+::: {style="text-align: center; font-size: 1em;"}
+Calcolare la **media**, la **deviazione standard** e la **varianza** dei punteggi al pre-test e al post-test per entrambi i gruppi (CI-MAT e Controllo)
+:::
+```{r}
+by(CIMAT_CARS_ASD$Punteggio_CARS, list(CIMAT_CARS_ASD$Gruppo, CIMAT_CARS_ASD$Tempo), mean)
+by(CIMAT_CARS_ASD$Punteggio_CARS, list(CIMAT_CARS_ASD$Gruppo, CIMAT_CARS_ASD$Tempo), sd)
+by(CIMAT_CARS_ASD$Punteggio_CARS, list(CIMAT_CARS_ASD$Gruppo, CIMAT_CARS_ASD$Tempo), var)
+```
+
+## {transition="zoom"}
+
+::: {style="text-align: center; font-size: 1em;"}
+Verifica la presenza di eventuali **outliers** con il calcolo dei **punti z** per i punteggi Pre_CARS e Post_CARS di entrambi i gruppi. ^[Utilizzando il criterio delle 3DS, non si osservano outliers]
+:::
+```{r}
+z_pre_CIMAT<-scale(CIMAT_CARS_ASD$Punteggio_CARS[CIMAT_CARS_ASD$Gruppo=="CI-MAT" & CIMAT_CARS_ASD$Tempo=="Pre-test"])
+z_pre_controllo<-scale(CIMAT_CARS_ASD$Punteggio_CARS[CIMAT_CARS_ASD$Gruppo=="Controllo" & CIMAT_CARS_ASD$Tempo=="Pre-test"])
+
+sum(z_pre_CIMAT>3 | z_pre_CIMAT<(-3))
+sum(z_pre_controllo>3 | z_pre_controllo<(-3))
+```
+
+## Calcola l'**errore standard**  dei punteggi per il gruppo Controllo al pre-test {transition="slide"}
+
+```{r} 
+library(plotrix)
+std.error(CIMAT_CARS_ASD$Punteggio_CARS[CIMAT_CARS_ASD$Gruppo=="Controllo" & CIMAT_CARS_ASD$Tempo=="Pre-test"])
+```
+
+## {transition="fade"}
+
+::: {style="text-align: center; font-size: 1em;"}
+Verificare le caratteristiche della distribuzione del punteggio per ciascuna combinazione di gruppo e tempo ^[Le distribuzioni appaiono ragionevolmente simili alla curva normale]
+:::
+```{r}
+library(pastecs)
+by(CIMAT_CARS_ASD$Punteggio_CARS, list(CIMAT_CARS_ASD$Gruppo, CIMAT_CARS_ASD$Tempo), stat.desc, basic=FALSE, norm=TRUE)
+
+```
+
+## Relazione tra tempo, gruppo e punteggio con **Boxplot + Violinplot** {transition="concave"}
+
+```{r}
+library(ggplot2)
+CIMAT_CARS_ASD$Tempo<-factor(CIMAT_CARS_ASD$Tempo, levels = c("Pre-test", "Post-test"))
+ggplot(CIMAT_CARS_ASD, aes(x=Tempo, y=Punteggio_CARS, fill=Gruppo))+geom_violin(trim=FALSE, alpha=0.4, position=position_dodge(1))+geom_boxplot(width=0.2, position=position_dodge(1))+labs(title = "Distribuzione punteggi Pre/Post Test",x="Tempo",y="Punteggio Post Trattamento", fill="Gruppo")+theme_minimal()
+```
+
+## **Conclusioni**  {style="text-align: center;" transition="convex" .smaller}
+::: {style="text-align: center; font-size: 1em;"}
+Progressi nella regolazione emotiva e nell’adattamento al cambiamento 
+:::
+![](image/foto4.jpg){fig-align="center"}
+
+
+## {transition="slide"}
+::: {style="text-align: center; font-size: 1em;"}
+Miglioramento nelle abilità relazionali e natatorie
+:::
+![](image/foto5.jpg){fig-align="center"}
+
+## {transition="fade"}
+::: {style="text-align: center; font-size: 1em;"}
+Miglioramento globale delle competenze adattive e nella vita quotidiana
+@caputo2018effectiveness
+:::
+![](image/foto6.jpg){fig-align="center"}
+
+
+## **Bibliografia** {style="text-align: center;" transition="convex" .smaller}
+![](image/foto7.jpg){fig-align="center"}

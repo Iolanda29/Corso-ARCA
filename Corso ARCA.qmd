@@ -2,15 +2,7 @@
 title: "Esercizio HTML 1"
 date: "2025-11-24"
 author: "Iolanda Esposito"
-format: 
-  html:
-    toc: true
-    toc-title: contents
-    toc-location: right
-    number-sections: true
-    embed-resources: true
-    fig-width: 3
-    fig-height: 3
+format: html
 page-layout: full
 bibliography: "citazioni.bib"
 bibliographystyle: apa

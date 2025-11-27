@@ -1,0 +1,100 @@
+---
+title: "Esercizio HTML 1"
+date: "2025-11-24"
+author: "Iolanda Esposito"
+format: html
+page-layout: full
+bibliography: "citazioni.bib"
+bibliographystyle: apa
+documentclass: apa7
+self-contained: true 
+editor: source
+execute:
+  cache: true
+  echo: false
+  warning: false
+---
+
+# Visualizzare il dataset
+
+```{r}
+library(readxl)
+Sara_dataset <- read_excel("Sara_dataset.xls")
+str(Sara_dataset)
+```
+
+# Media al test Mathquiz
+
+```{r}
+Sara_dataset$mathquiz <-ifelse(is.na(Sara_dataset$"mathquiz"),mean(Sara_dataset$"mathquiz",na.rm=T),Sara_dataset$"mathquiz")
+
+mean(Sara_dataset$mathquiz)
+```
+
+# Deviazione standard al test Mathquiz
+
+```{r}
+Sara_dataset$mathquiz <-ifelse(is.na(Sara_dataset$"mathquiz"),mean(Sara_dataset$"mathquiz",na.rm=T),Sara_dataset$"mathquiz")
+
+sd(Sara_dataset$mathquiz)
+```
+
+# Media al test Statquiz
+
+```{r}
+mean(Sara_dataset$statquiz)
+```
+
+# Deviazione standard al test Statquiz
+
+```{r}
+sd(Sara_dataset$statquiz)
+```
+
+# Colonne
+
+:::::: columns
+::: {.column width="50%"}
+**Livelli ansia**
+
+-   anx_base
+
+-   anx_pre
+
+-   anx_post
+:::
+
+:::: {.column width="50%"}
+**Parametri Heart Rate Variability (HRV)**
+
+-   hr_base
+
+-   hr_pre
+
+-   hr_post
+
+::: {.column width="50%"}
+**Punteggi ai test**
+
+-   **Mathquiz** : *media* 29.07, *deviazione standard* 8.73
+
+-   **Statquiz** : *media* 6.86. *deviazione standard* 1.7
+:::
+::::
+
+# Il [ritmo]{style="color:red;"} invisibile dei [numeri]{style="color:blu;"}
+
+![](ANSIA1.jpg){fig-align="center"}
+
+![](ANSIA3.jpg){fig-align="center"}
+
+![](HRV.jpg){fig-align="center"}
+
+# Bibliografia
+
+@de2020ansia
+::::::
+
+# Conclusioni
+
+Attraverso i dati presenti nel dataset "Sara_dataset", il primo passaggio effettuato è stato quello di calcolare le medie dei punteggi ai test Mathquiz e Statquiz, dopodiché è stata calcolata la deviazione standard di entrambi i test. Sono state create poi tre colonne per visualizzare i tre livelli d'ansia (base, pre e post), i livelli dell'Heart Rate Variability (base, pre e post) e i test utilizzati. Di seguito il riferimento bibliografico dell'articolo.
